@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-6 font-sans-serif text-slate-800">
+
+    <main class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-white">
+
+        <header class="bg-pink-400 p-5 text-white flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="space-y-2 w-full md:w-2/3 text-center md:text-left">
+                <h1 class="text-2xl font-black tracking-tighter drop-shadow-md uppercase">To-Do List</h1>
+                <div class="space-y-1">
+                    <input type="text" id="username" placeholder="Siapa Namamu?" class="border-b-2 border-pink-300 outline-none text-2xl font-regular placeholder-pink-200 w-full block focus:border-white transition-all tracking-tight italic">
+                    <input type="text" id="role" placeholder="Apa Jabatanmu?" class="bg-transparent text-sm outline-none placeholder-pink-200 w-full block opacity-80 focus:opacity-100 transition-all font-medium italic">
+                </div>
+            </div>
+
+            <div class="text-center md:text-right bg-black/10 p-5 rounded-2xl backdrop-blur-md min-w-[200px] border border-white/10">
+                <p id="current-day" class="text-xl font-black uppercase tracking-widest">Memuat...</p>
+                <p id="current-date" class="text-xs font-medium opacity-80 mt-1 uppercase tracking-tighter">Hari, Tanggal</p>
+            </div>
+        </header>
+
+        <section class="p-6 md:p-10 space-y-8">
+            
+            <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-inner">
+                <h3 class="text-[11px] font-black text-slate-400 mb-4 uppercase tracking-[0.2em]">New Task Mission</h3>
+                <textarea id="task-input" rows="3" class="w-full rounded-xl border border-slate-200 p-4 focus:ring-2 focus:ring-pink-100 focus:border-pink-400 outline-none transition-all text-slate-700 font-medium text-base" placeholder="Add a to do..."></textarea>
+
+                <div class="flex flex-col lg:flex-row gap-4 mt-6 items-center lg:items-end justify-between">
+                    <div class="w-full lg:flex-1 space-y-2">
+                        <span class="text-[10px] font-black text-slate-400 uppercase block text-center lg:text-left tracking-widest">Priority:</span>
+                        <div class="flex gap-2 w-full lg:w-auto justify-center lg:justify-start">
+                            <button onclick="setPriority('high')" id="btn-high" class="priority-btn px-4 py-2 rounded-full border-2 border-red-200 text-red-500 text-[10px] font-black hover:bg-red-500 hover:text-white transition-all">High</button>
+                            <button onclick="setPriority('medium')" id="btn-medium" class="priority-btn px-4 py-2 rounded-full border-2 border-yellow-200 text-yellow-500 text-[10px] font-black hover:bg-yellow-500 hover:text-white transition-all">Medium</button>
+                            <button onclick="setPriority('low')" id="btn-low" class="priority-btn px-4 py-2 rounded-full border-2 border-green-200 text-green-500 text-[10px] font-black hover:bg-green-500 hover:text-white transition-all">Low</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row gap-2 w-full lg:w-auto items-end">
+                        <div class="flex-1 lg:w-40 space-y-2">
+                            <span class="text-[10px] font-black text-slate-400 uppercase block text-center lg:text-left tracking-widest">Due Date</span>
+                            <input type="date" id="task-date" class="w-full bg-white border-2 border-slate-200 rounded-xl px-2 py-2 outline-none focus:border-pink-400 text-slate-500 text-[11px] font-bold shadow-sm h-11">
+                        </div>
+                        <button onclick="addTask()" class="bg-pink-500 hover:bg-pink-600 text-white px-5 py-2 rounded-xl font-black text-[11px] shadow-lg shadow-pink-200 transition-all active:scale-95 h-11 flex items-center justify-center gap-2 whitespace-nowrap min-w-[120px]"><span>Submit Task</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-6">
+            <button onclick="deleteAllTasks()" class="bg-red-500 hover:bg-red-600 text-white text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-lg shadow-md shadow-red-100 transition-all active:scale-95 flex items-center gap-2">Delete All
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b-4 border-pink-100 pb-2">
+                        <h3 class="font-black text-slate-800 text-sm uppercase flex items-center gap-2">To Do</h3>
+                        <span id="todo-count" class="bg-pink-100 text-pink-600 text-[9px] font-black px-3 py-1 rounded-full uppercase">0 Tasks</span>
+                    </div>
+                    <div id="todo-list" class="space-y-4"></div>
+                    </div>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b-4 border-green-100 pb-2">
+                        <h3 class="font-black text-slate-400 text-sm uppercase flex items-center gap-2">Done</h3>
+                        <span id="done-count" class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase">0 Tasks</span>
+                    </div>
+                    <div id="done-list" class="space-y-3 min-h-[100px]"></div>
+                    </div>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b-4 border-red-100 pb-2">
+                        <h3 class="font-black text-red-600 text-sm uppercase flex items-center gap-2">Overdue</h3>
+                        <span id="overdue-count" class="bg-red-100 text-red-600 text-[9px] font-black px-3 py-1 rounded-full uppercase">0 Tasks</span>
+                    </div>
+                    <div id="overdue-list" class="space-y-3 min-h-[100px]"></div>
+                    </div>
+                </div>
+
+        </section>
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
